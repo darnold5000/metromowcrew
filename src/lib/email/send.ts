@@ -110,11 +110,13 @@ export async function sendAdminLeadAlertEmail(input: {
     </div>
   `;
 
+  const replyTo = input.email.trim();
   const { error } = await resend.emails.send({
     from: fromAddress(),
     to: notify,
     subject,
     html,
+    ...(replyTo ? { replyTo } : {}),
   });
 
   if (error) {
