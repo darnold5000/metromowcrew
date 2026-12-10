@@ -30,6 +30,8 @@ export const homeFeaturedServiceSlugs = [
   "aeration",
   "yard-clean-up",
   "leaf-clean-up",
+  "residential-snow",
+  "pet-waste-pickup",
 ] as const;
 
 const estimateProcess = [
@@ -125,17 +127,45 @@ export const services: Service[] = [
   },
   {
     slug: "leaf-clean-up",
-    name: "Leaf Clean-Up",
+    name: "Fall Leaves",
     group: "lawn-landscaping",
     ...serviceCopy(
-      "Leaf Clean-Up",
-      "Professional leaf collection and disposal for a stress-free autumn, with eco-friendly methods and equipment.",
+      "Fall Leaves",
+      "Fall leaf collection and disposal so the lawn is clear through autumn.",
     ),
     image: imageAssets.projects.leafCleanup,
-    imageAlt: "Leaf clean-up on a residential lawn",
+    imageAlt: "Fall leaves cleared from a residential lawn",
     status: "active",
     homeCta: "Leaves",
-    relatedSlugs: ["yard-clean-up", "lawn-mowing"],
+    relatedSlugs: ["yard-clean-up", "residential-snow"],
+  },
+  {
+    slug: "residential-snow",
+    name: "Residential Snow",
+    group: "lawn-landscaping",
+    ...serviceCopy(
+      "Residential Snow",
+      "Residential snow clearing for driveways and walkways. Request an estimate and we’ll confirm scope for your property.",
+    ),
+    image: imageAssets.projects.residentialSnow,
+    imageAlt: "Snow blower clearing a residential driveway",
+    status: "active",
+    homeCta: "Snow",
+    relatedSlugs: ["leaf-clean-up", "yard-clean-up"],
+  },
+  {
+    slug: "pet-waste-pickup",
+    name: "Pet Waste Pick-up",
+    group: "lawn-landscaping",
+    ...serviceCopy(
+      "Pet Waste Pick-up",
+      "Scheduled pet waste pick-up for residential yards. Request an estimate and we’ll confirm a visit for your property.",
+    ),
+    image: imageAssets.projects.petWastePickup,
+    imageAlt: "Pet waste pick-up bin and rake on a residential lawn",
+    status: "active",
+    homeCta: "Pets",
+    relatedSlugs: ["lawn-mowing", "yard-clean-up"],
   },
   {
     slug: "bush-trimming",

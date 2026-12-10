@@ -12,5 +12,7 @@ export const imageAssets = {
     aeration: "/images/metromowcrew/projects/aeration.png",
     yardCleanup: "/images/metromowcrew/projects/yard-cleanup.jpg",
     leafCleanup: "/images/metromowcrew/projects/leaf-cleanup.jpg",
+    residentialSnow: "/images/metromowcrew/projects/residential-snow.webp",
+    petWastePickup: "/images/metromowcrew/projects/pet-waste-pickup.jpg",
   },
 } as const;

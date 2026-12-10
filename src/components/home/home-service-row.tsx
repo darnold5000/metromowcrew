@@ -12,11 +12,11 @@ export function HomeServiceRow() {
           Lawn Care &amp; Landscaping{" "}
           <span className="text-brand-gold">Services</span>
         </h2>
-        <ul className="mt-10 flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] sm:gap-5 md:grid md:grid-cols-5 md:overflow-visible md:pb-0 [&::-webkit-scrollbar]:hidden">
+        <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
           {services.map((service) => (
             <li
               key={service.slug}
-              className="min-w-[9.5rem] flex-1 snap-start md:min-w-0"
+              className="min-w-0"
             >
               <Link
                 href={`/services/${service.slug}`}

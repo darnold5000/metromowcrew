@@ -10,7 +10,7 @@ import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
   title: "Services",
-  description: `${siteConfig.legalName} offers yard clean-up, mulching, paver walls and patios, power washing, driveway replacement, driveway additions, lawn mowing, and HOA maintenance in ${siteConfig.serviceArea.summary}.`,
+  description: `${siteConfig.legalName} offers mowing, aeration, mulching, yard clean-up, fall leaves, bush trimming, residential snow, and pet waste pick-up in ${siteConfig.serviceArea.summary}.`,
   path: "/services",
 });
 

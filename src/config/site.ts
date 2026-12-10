@@ -42,7 +42,7 @@ export const siteConfig = {
   contactCta: "Contact Us",
   contactHref: "/contact",
   description:
-    "Your go-to for landscaping and lawn care in Indianapolis, Avon, Plainfield, and nearby areas — mowing, aeration, mulching, yard clean-up, and more.",
+    "Your go-to for landscaping and lawn care in Indianapolis, Avon, Plainfield, and nearby areas — mowing, aeration, mulching, yard clean-up, fall leaves, residential snow, and pet waste pick-up.",
   siteUrl: resolveSiteUrl(),
   phoneDisplay: "(317) 767-5689",
   phoneHref: "tel:+13177675689",
