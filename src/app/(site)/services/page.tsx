@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { services } from "@/data/services";
+import { isQuoteFormPublic } from "@/config/jobber";
 import { siteConfig } from "@/config/site";
 import { createPageMetadata } from "@/lib/metadata";
 
@@ -20,10 +21,18 @@ export default function ServicesPage() {
         <SectionHeading
           eyebrow="Services"
           title="What we offer"
-          description={`Choose a service, or ${siteConfig.estimateCta.toLowerCase()} and we’ll confirm scope for your property.`}
+          description={
+            isQuoteFormPublic()
+              ? `Choose a service, or ${siteConfig.estimateCta.toLowerCase()} and we’ll confirm scope for your property.`
+              : "Choose a service, or contact us and we’ll confirm scope for your property."
+          }
         />
         <div className="mt-8">
-          <ButtonLink href={siteConfig.quoteHref}>{siteConfig.estimateCta}</ButtonLink>
+          {isQuoteFormPublic() ? (
+            <ButtonLink href={siteConfig.quoteHref}>{siteConfig.estimateCta}</ButtonLink>
+          ) : (
+            <ButtonLink href={siteConfig.contactHref}>{siteConfig.contactCta}</ButtonLink>
+          )}
         </div>
       </Section>
       <Section className="pt-10">

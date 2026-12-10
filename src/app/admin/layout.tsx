@@ -5,6 +5,14 @@ import { SignOutButton } from "@/components/admin/sign-out-button";
 
 export const dynamic = "force-dynamic";
 
+export const metadata = {
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: { index: false, follow: false },
+  },
+};
+
 const links = [
   { href: "/admin", label: "Dashboard" },
   { href: "/admin/leads", label: "Leads" },

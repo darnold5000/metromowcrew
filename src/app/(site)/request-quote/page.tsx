@@ -1,17 +1,28 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { FormChoice } from "@/components/forms/form-choice";
 import { JobberRequestForm } from "@/components/forms/jobber-request-form";
 import { Section, SectionHeading } from "@/components/ui/section";
-import { getJobberConfig, jobberQuoteCopy } from "@/config/jobber";
+import { getJobberConfig, isQuoteFormPublic, jobberQuoteCopy } from "@/config/jobber";
 import { siteConfig } from "@/config/site";
 import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = createPageMetadata({
-  title: "Free Lawn Care Quote",
-  description: `${jobberQuoteCopy.headline} from ${siteConfig.legalName} for properties in ${siteConfig.serviceArea.summary}.`,
-  path: "/request-quote",
-});
+export function generateMetadata(): Metadata {
+  if (!isQuoteFormPublic()) {
+    return {
+      title: "Free Lawn Care Quote",
+      robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
+    };
+  }
+  return createPageMetadata({
+    title: "Free Lawn Care Quote",
+    description: `${jobberQuoteCopy.headline} from ${siteConfig.legalName} for properties in ${siteConfig.serviceArea.summary}.`,
+    path: "/request-quote",
+  });
+}
 
 export default function RequestQuotePage() {
+  if (!isQuoteFormPublic()) notFound();
   const jobber = getJobberConfig();
 
   return (

@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/config/site";
+import { isQuoteFormPublic } from "@/config/jobber";
+import { allowIndexing, siteConfig } from "@/config/site";
 import { services } from "@/data/services";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (!allowIndexing()) return [];
   const base = siteConfig.siteUrl;
   const staticRoutes = [
     "",
@@ -11,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/service-area",
     "/reviews",
-    "/request-quote",
+    ...(isQuoteFormPublic() ? ["/request-quote"] : []),
     "/contact",
     "/faq",
     "/privacy",

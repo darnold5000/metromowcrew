@@ -1,6 +1,7 @@
 import { Section, SectionHeading } from "@/components/ui/section";
 import { faqs } from "@/data/faqs";
 import { createPageMetadata } from "@/lib/metadata";
+import { isQuoteFormPublic } from "@/config/jobber";
 import { siteConfig } from "@/config/site";
 import { ButtonLink } from "@/components/ui/button-link";
 
@@ -56,7 +57,9 @@ export default function FaqPage() {
         <div className="mt-10">
           <p className="text-muted">Need lawn work or have a question?</p>
           <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href={siteConfig.quoteHref}>{siteConfig.estimateCta}</ButtonLink>
+            {isQuoteFormPublic() ? (
+              <ButtonLink href={siteConfig.quoteHref}>{siteConfig.estimateCta}</ButtonLink>
+            ) : null}
             <ButtonLink href={siteConfig.contactHref} variant="secondary">
               {siteConfig.contactCta}
             </ButtonLink>

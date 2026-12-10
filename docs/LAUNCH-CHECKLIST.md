@@ -21,8 +21,7 @@
 - [ ] `METROMOWCREW_TENANT_ID` from `select id from tenants where slug = 'metromowcrew'`
 - [ ] `NEXT_PUBLIC_SUPABASE_URL` / `ANON_KEY` / `SUPABASE_SERVICE_ROLE_KEY`
 - [ ] Resend: `RESEND_API_KEY`, `EMAIL_FROM`, `ADMIN_NOTIFY_EMAIL`
-- [ ] `NEXT_PUBLIC_SITE_URL`
-- [ ] Search indexing stays off until launch (`siteAllowIndexing` in `src/config/site.ts`)
+- [ ] `NEXT_PUBLIC_SITE_URL` is `https://www.metromowcrew.com` so production pages are indexable
 - [ ] Provision staff: `scripts/grant-staff-access.sql`
 
 ## Production flow test
@@ -42,7 +41,7 @@
 
 - [ ] Owner review of copied content/images
 - [ ] Connect final domain
-- [ ] Flip `siteAllowIndexing` to `true` only after approval + redeploy
+- [ ] Confirm `https://www.metromowcrew.com/robots.txt` allows `/` and lists the sitemap, then submit the sitemap in Google Search Console
 
 ## Deferred
 

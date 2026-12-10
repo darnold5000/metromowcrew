@@ -1,4 +1,4 @@
-import { siteConfig, siteAllowIndexing } from "@/config/site";
+import { allowIndexing, siteConfig } from "@/config/site";
 import { METROMOWCREW_TENANT_SLUG } from "@/lib/tenant/deployment";
 
 export default function AdminSettingsPage() {
@@ -25,9 +25,9 @@ export default function AdminSettingsPage() {
         <div>
           <dt className="font-medium text-evergreen">Search indexing</dt>
           <dd className="text-muted">
-            {siteAllowIndexing
-              ? "Enabled — update siteAllowIndexing in src/config/site.ts for launch"
-              : "Disabled — hardcoded noindex until launch"}
+            {allowIndexing()
+              ? "Enabled for the production site. Staff pages stay hidden."
+              : "Hidden in this environment. The production domain is indexable after deploy."}
           </dd>
         </div>
         <div>

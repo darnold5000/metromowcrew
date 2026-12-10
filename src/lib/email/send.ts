@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { isQuoteFormPublic } from "@/config/jobber";
 import { siteConfig } from "@/config/site";
 import { getServiceBySlug } from "@/data/services";
 import { escapeHtml } from "@/lib/email/html";
@@ -73,7 +74,7 @@ export async function sendLeadConfirmationEmail(input: {
     <div style="font-family:Arial,sans-serif;line-height:1.5;color:#1c241c">
       <p>Hi ${escapeHtml(input.firstName)},</p>
       <p>Thanks for contacting <strong>${escapeHtml(siteConfig.name)}</strong>. We received ${received} and will follow up soon.</p>
-      <p>You can see our services at <a href="${siteHref()}">${escapeHtml(siteConfig.publicWebsite)}</a>, or <a href="${siteHref(siteConfig.quoteHref)}">request a quote</a>.</p>
+      <p>You can see our services at <a href="${siteHref()}">${escapeHtml(siteConfig.publicWebsite)}</a>${isQuoteFormPublic() ? `, or <a href="${siteHref(siteConfig.quoteHref)}">request a quote</a>` : ""}.</p>
       <p>${contactLinesHtml()}</p>
       <p style="color:#5a6358;font-size:13px">${escapeHtml(siteConfig.serviceArea.summary)}</p>
     </div>

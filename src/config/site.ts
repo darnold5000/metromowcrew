@@ -1,13 +1,26 @@
 function resolveSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (explicit) return explicit.replace(/\/$/, "");
-  const vercel = process.env.VERCEL_URL?.trim();
-  if (vercel) return `https://${vercel}`;
   return "https://www.metromowcrew.com";
 }
 
-/** Client sites default to noindex until explicitly opted in for launch. */
-export const siteAllowIndexing = false;
+/**
+ * Public pages are indexable on the production domain.
+ * Previews, localhost, and *.vercel.app stay noindex so drafts are not the URL Google ranks.
+ * NEXT_PUBLIC_ALLOW_INDEXING=false forces noindex. =true forces indexing.
+ */
+export function allowIndexing(): boolean {
+  const explicit = process.env.NEXT_PUBLIC_ALLOW_INDEXING;
+  if (explicit === "false") return false;
+  if (explicit === "true") return true;
+  if (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production") return false;
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim() ?? "";
+  if (!configured) return process.env.VERCEL_ENV === "production";
+  if (configured.includes("localhost") || configured.includes("127.0.0.1") || configured.includes("vercel.app")) {
+    return false;
+  }
+  return true;
+}
 
 export const siteConfig = {
   name: "Metro Mow Crew",
@@ -93,6 +106,3 @@ export const navLinks = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
-export function allowIndexing(): boolean {
-  return siteAllowIndexing;
-}

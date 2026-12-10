@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MapPin, Phone } from "lucide-react";
 import { BrandLogo } from "@/components/brand/brand-logo";
+import { isQuoteFormPublic } from "@/config/jobber";
 import { navLinks, siteConfig } from "@/config/site";
 import { getActiveServices } from "@/data/services";
 import Image from "next/image";
@@ -32,11 +33,13 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href={siteConfig.quoteHref} className="hover:text-white">
-                {siteConfig.estimateCta}
-              </Link>
-            </li>
+            {isQuoteFormPublic() ? (
+              <li>
+                <Link href={siteConfig.quoteHref} className="hover:text-white">
+                  {siteConfig.estimateCta}
+                </Link>
+              </li>
+            ) : null}
             <li>
               <Link href="/login" className="hover:text-white">
                 Staff Login
@@ -82,11 +85,13 @@ export function SiteFooter() {
                 {siteConfig.publicWebsite}
               </a>
             </li>
-            <li>
-              <Link href={siteConfig.quoteHref} className="font-semibold text-white hover:underline">
-                {siteConfig.estimateCta}
-              </Link>
-            </li>
+            {isQuoteFormPublic() ? (
+              <li>
+                <Link href={siteConfig.quoteHref} className="font-semibold text-white hover:underline">
+                  {siteConfig.estimateCta}
+                </Link>
+              </li>
+            ) : null}
             <li>
               <Link href={siteConfig.contactHref} className="hover:text-white">
                 {siteConfig.contactCta}

@@ -31,7 +31,7 @@ See `.env.example`.
 | `NEXT_PUBLIC_JOBBER_EMBED_SRC` | Jobber request form iframe src (or full Copy code HTML) for `/request-quote` |
 | `NEXT_PUBLIC_JOBBER_REQUEST_URL` | Optional Jobber request URL if the embed is blocked |
 
-Search indexing is **hardcoded off** (`siteAllowIndexing` in `src/config/site.ts`) until you explicitly opt in for launch.
+Public pages are indexable on `https://www.metromowcrew.com`. Localhost, preview deploys, and `*.vercel.app` stay `noindex`. `/admin`, `/login`, `/api`, and the quote form (until Jobber is configured) stay `noindex`. Set `NEXT_PUBLIC_SITE_URL` on Vercel to `https://www.metromowcrew.com`. `NEXT_PUBLIC_ALLOW_INDEXING=false` forces noindex.
 
 Without Supabase, estimate/contact forms run in **demo mode** (log + success UI, no persistence).
 

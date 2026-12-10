@@ -27,7 +27,7 @@ Fork of the lawn-ops template (`targetlawnpro`). Ops tables use the shared `weid
 - **Recurring services** create/list (no bulk job generation)
 - **Customers** list/detail with properties, estimates, jobs, recurring
 - Lead photo signed URLs in admin
-- Indexing gated by `siteAllowIndexing` in `src/config/site.ts` (default off)
+- Public pages index on `https://www.metromowcrew.com`. Previews, localhost, staff routes, and the unconfigured quote form stay `noindex`
 - Seasonal promo banner hook (`src/data/promotions.ts` — empty until owner provides copy)
 
 ## Routes
@@ -65,8 +65,8 @@ Fork of the lawn-ops template (`targetlawnpro`). Ops tables use the shared `weid
 5. Create Auth user + `weidner_staff_profiles` owner row (`scripts/grant-staff-access.sql`)
 6. Configure Resend domain/from address
 7. Follow `docs/LAUNCH-CHECKLIST.md` for end-to-end production flow
-8. Deploy to Vercel; keep noindex until launch
-9. Set `siteAllowIndexing = true` at launch (and redeploy)
+8. Deploy to Vercel with `NEXT_PUBLIC_SITE_URL=https://www.metromowcrew.com`
+9. Submit `https://www.metromowcrew.com/sitemap.xml` in Google Search Console
 10. Redeploy after env changes
 
 ## Testing completed (local)

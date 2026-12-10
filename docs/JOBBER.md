@@ -16,7 +16,7 @@ NEXT_PUBLIC_JOBBER_REQUEST_URL=<optional Client Hub request URL>
 
 Restart `npm run dev` after changing env.
 
-Until those vars are set, `/request-quote` shows a labeled **demo preview** that does not submit.
+Until those vars are set, `/request-quote` is hidden from the public site (navigation, calls to action, and the page itself). The demo form code stays in the repo and is not shown.
 
 ## Two forms — do not duplicate
 

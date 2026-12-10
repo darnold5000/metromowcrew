@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
-import { siteAllowIndexing } from "./src/config/site";
+import { isQuoteFormPublic } from "./src/config/jobber";
+import { allowIndexing } from "./src/config/site";
 
 const nextConfig: NextConfig = {
   images: {
@@ -17,7 +18,14 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
-    const robotsValue = siteAllowIndexing ? "index, follow" : "noindex, nofollow";
+    const robotsValue = allowIndexing() ? "index, follow" : "noindex, nofollow";
+    const noindex = { key: "X-Robots-Tag", value: "noindex, nofollow" };
+    const hiddenQuote = isQuoteFormPublic()
+      ? []
+      : [
+          { source: "/request-quote", headers: [noindex] },
+          { source: "/request-estimate", headers: [noindex] },
+        ];
     return [
       {
         source: "/:path*",
@@ -28,6 +36,13 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
         ],
       },
+      { source: "/admin", headers: [noindex] },
+      { source: "/admin/:path*", headers: [noindex] },
+      { source: "/login", headers: [noindex] },
+      { source: "/login/:path*", headers: [noindex] },
+      { source: "/api/:path*", headers: [noindex] },
+      { source: "/access-disabled", headers: [noindex] },
+      ...hiddenQuote,
       {
         source: "/request-quote",
         headers: [

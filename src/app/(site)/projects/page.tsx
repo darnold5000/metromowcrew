@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Section, SectionHeading } from "@/components/ui/section";
+import { isQuoteFormPublic } from "@/config/jobber";
 import { siteConfig } from "@/config/site";
 import { galleryImages } from "@/data/gallery";
 import { createPageMetadata } from "@/lib/metadata";
@@ -44,10 +45,13 @@ export default function ProjectsPage() {
         </div>
         <div className="mt-12 rounded-xl bg-evergreen px-6 py-10 text-center text-white">
           <h2 className="font-display text-2xl sm:text-3xl">
-            {siteConfig.estimateCta}
+            {isQuoteFormPublic() ? siteConfig.estimateCta : siteConfig.contactCta}
           </h2>
-          <ButtonLink href={siteConfig.quoteHref} className="mt-6">
-            {siteConfig.estimateCta}
+          <ButtonLink
+            href={isQuoteFormPublic() ? siteConfig.quoteHref : siteConfig.contactHref}
+            className="mt-6"
+          >
+            {isQuoteFormPublic() ? siteConfig.estimateCta : siteConfig.contactCta}
           </ButtonLink>
         </div>
       </Section>

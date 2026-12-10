@@ -3,6 +3,7 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { imageAssets } from "@/config/assets";
 import { aboutContent } from "@/data/about";
+import { isQuoteFormPublic } from "@/config/jobber";
 import { siteConfig } from "@/config/site";
 import { createPageMetadata } from "@/lib/metadata";
 
@@ -60,8 +61,11 @@ export default function AboutPage() {
           title={siteConfig.tagline}
           description={siteConfig.serviceArea.note}
         />
-        <ButtonLink href={siteConfig.quoteHref} className="mt-8">
-          {siteConfig.estimateCta}
+        <ButtonLink
+          href={isQuoteFormPublic() ? siteConfig.quoteHref : siteConfig.contactHref}
+          className="mt-8"
+        >
+          {isQuoteFormPublic() ? siteConfig.estimateCta : siteConfig.contactCta}
         </ButtonLink>
       </Section>
     </>

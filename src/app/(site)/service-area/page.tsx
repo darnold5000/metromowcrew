@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/components/ui/button-link";
 import { Section, SectionHeading } from "@/components/ui/section";
+import { isQuoteFormPublic } from "@/config/jobber";
 import { siteConfig } from "@/config/site";
 import { createPageMetadata } from "@/lib/metadata";
 
@@ -40,7 +41,11 @@ export default function ServiceAreaPage() {
           </div>
         </div>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href={siteConfig.quoteHref}>{siteConfig.estimateCta}</ButtonLink>
+          {isQuoteFormPublic() ? (
+            <ButtonLink href={siteConfig.quoteHref}>{siteConfig.estimateCta}</ButtonLink>
+          ) : (
+            <ButtonLink href={siteConfig.contactHref}>{siteConfig.contactCta}</ButtonLink>
+          )}
           <ButtonLink href={siteConfig.phoneHref} variant="secondary">
             {siteConfig.phoneDisplay}
           </ButtonLink>

@@ -5,6 +5,7 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { getServiceBySlug, services } from "@/data/services";
 import { createPageMetadata } from "@/lib/metadata";
+import { isQuoteFormPublic } from "@/config/jobber";
 import { siteConfig } from "@/config/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -76,7 +77,11 @@ export default async function ServiceDetailPage({ params }: Props) {
               {service.description}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href={siteConfig.quoteHref}>{siteConfig.estimateCta}</ButtonLink>
+              {isQuoteFormPublic() ? (
+                <ButtonLink href={siteConfig.quoteHref}>{siteConfig.estimateCta}</ButtonLink>
+              ) : (
+                <ButtonLink href={siteConfig.contactHref}>{siteConfig.contactCta}</ButtonLink>
+              )}
               <ButtonLink href={siteConfig.phoneHref} variant="secondary">
                 Call {siteConfig.phoneDisplay}
               </ButtonLink>
@@ -174,10 +179,15 @@ export default async function ServiceDetailPage({ params }: Props) {
             Interested in {service.name}?
           </h2>
           <p className="mt-3 text-sand/85">
-            {siteConfig.estimateCta} and we’ll follow up about next steps.
+            {isQuoteFormPublic()
+              ? `${siteConfig.estimateCta} and we’ll follow up about next steps.`
+              : `${siteConfig.contactCta} and we’ll follow up about next steps.`}
           </p>
-          <ButtonLink href={siteConfig.quoteHref} className="mt-6">
-            {siteConfig.estimateCta}
+          <ButtonLink
+            href={isQuoteFormPublic() ? siteConfig.quoteHref : siteConfig.contactHref}
+            className="mt-6"
+          >
+            {isQuoteFormPublic() ? siteConfig.estimateCta : siteConfig.contactCta}
           </ButtonLink>
         </div>
       </Section>

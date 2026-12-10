@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Menu, Phone, X } from "lucide-react";
 import { BrandLogo } from "@/components/brand/brand-logo";
+import { isQuoteFormPublic } from "@/config/jobber";
 import { navLinks, siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -37,12 +38,14 @@ export function SiteHeader() {
             <Phone className="size-4" aria-hidden />
             {siteConfig.phoneDisplay}
           </a>
-          <Link
-            href={siteConfig.quoteHref}
-            className="rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-hover"
-          >
-            {siteConfig.estimateCta}
-          </Link>
+          {isQuoteFormPublic() ? (
+            <Link
+              href={siteConfig.quoteHref}
+              className="rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-hover"
+            >
+              {siteConfig.estimateCta}
+            </Link>
+          ) : null}
         </div>
 
         <button
@@ -82,13 +85,15 @@ export function SiteHeader() {
           >
             Call {siteConfig.phoneDisplay}
           </a>
-          <Link
-            href={siteConfig.quoteHref}
-            className="mt-2 rounded-md bg-accent px-3 py-3 text-center text-base font-semibold text-white"
-            onClick={() => setOpen(false)}
-          >
-            {siteConfig.estimateCta}
-          </Link>
+          {isQuoteFormPublic() ? (
+            <Link
+              href={siteConfig.quoteHref}
+              className="mt-2 rounded-md bg-accent px-3 py-3 text-center text-base font-semibold text-white"
+              onClick={() => setOpen(false)}
+            >
+              {siteConfig.estimateCta}
+            </Link>
+          ) : null}
         </nav>
       </div>
     </header>

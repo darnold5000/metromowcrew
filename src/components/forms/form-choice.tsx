@@ -1,4 +1,5 @@
 import { ButtonLink } from "@/components/ui/button-link";
+import { isQuoteFormPublic } from "@/config/jobber";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -8,6 +9,8 @@ type FormChoiceProps = {
 };
 
 export function FormChoice({ active, className }: FormChoiceProps) {
+  if (!isQuoteFormPublic()) return null;
+
   return (
     <div
       className={cn(

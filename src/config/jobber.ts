@@ -54,6 +54,11 @@ export function getJobberConfig() {
   } as const;
 }
 
+/** Public quote page and quote links stay hidden until a Jobber embed URL is configured. */
+export function isQuoteFormPublic(): boolean {
+  return getJobberConfig().isLive;
+}
+
 export const jobberQuoteCopy = {
   eyebrow: "Free quote",
   headline: "Get Your Free Lawn Care Quote",

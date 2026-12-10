@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { isQuoteFormPublic } from "@/config/jobber";
 import { siteConfig } from "@/config/site";
 
 export function MobileCtaBar() {
@@ -13,12 +14,14 @@ export function MobileCtaBar() {
         >
           {siteConfig.contactCta}
         </Link>
-        <Link
-          href={siteConfig.quoteHref}
-          className="inline-flex flex-[1.4] items-center justify-center rounded-md bg-accent px-3 py-3 text-sm font-semibold text-white"
-        >
-          {siteConfig.estimateCta}
-        </Link>
+        {isQuoteFormPublic() ? (
+          <Link
+            href={siteConfig.quoteHref}
+            className="inline-flex flex-[1.4] items-center justify-center rounded-md bg-accent px-3 py-3 text-sm font-semibold text-white"
+          >
+            {siteConfig.estimateCta}
+          </Link>
+        ) : null}
       </div>
     </div>
   );

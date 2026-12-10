@@ -1,6 +1,7 @@
 import { FormChoice } from "@/components/forms/form-choice";
 import { ContactForm } from "@/components/forms/contact-form";
 import { Section, SectionHeading } from "@/components/ui/section";
+import { isQuoteFormPublic } from "@/config/jobber";
 import { siteConfig } from "@/config/site";
 import { createPageMetadata } from "@/lib/metadata";
 import { MapPin, Phone } from "lucide-react";
@@ -18,7 +19,11 @@ export default function ContactPage() {
         <SectionHeading
           eyebrow={siteConfig.contactCta}
           title="Questions or a conversation with the owner"
-          description="Use this page for general questions. For mowing, mulching, aeration, or a clean-up quote, use Get a Free Quote instead so the request goes to Jobber."
+          description={
+            isQuoteFormPublic()
+              ? "Use this page for general questions. For mowing, mulching, aeration, or a clean-up quote, use Get a Free Quote instead so the request goes to Jobber."
+              : "Use this page for questions and lawn work. We’ll follow up with a quote."
+          }
         />
         <FormChoice active="contact" />
       </Section>
@@ -50,8 +55,9 @@ export default function ContactPage() {
               Send a message
             </h2>
             <p className="mt-2 text-sm text-muted">
-              This form notifies our team. It does not create a Jobber quote
-              request.
+              {isQuoteFormPublic()
+                ? "This form notifies our team. It does not create a Jobber quote request."
+                : "This form notifies our team. We’ll follow up about your lawn or your question."}
             </p>
             <div className="mt-6">
               <ContactForm />

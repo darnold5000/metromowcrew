@@ -5,6 +5,7 @@ import { HomeServiceRow } from "@/components/home/home-service-row";
 import { HomeWhyChoose } from "@/components/home/home-why-choose";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { imageAssets } from "@/config/assets";
+import { isQuoteFormPublic } from "@/config/jobber";
 import { siteConfig } from "@/config/site";
 import { featuredGallery } from "@/data/gallery";
 import { reviews } from "@/data/reviews";
@@ -39,7 +40,9 @@ export default function HomePage() {
               {siteConfig.description}
             </p>
             <div className="mt-6 hidden flex-col gap-3 sm:flex sm:flex-row sm:flex-wrap sm:items-center">
-              <ButtonLink href={siteConfig.quoteHref}>{siteConfig.estimateCta}</ButtonLink>
+              {isQuoteFormPublic() ? (
+                <ButtonLink href={siteConfig.quoteHref}>{siteConfig.estimateCta}</ButtonLink>
+              ) : null}
               <ButtonLink href={siteConfig.contactHref} variant="secondary">
                 {siteConfig.contactCta}
               </ButtonLink>
@@ -144,10 +147,14 @@ export default function HomePage() {
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="font-display text-3xl sm:text-4xl">{siteConfig.tagline}</h2>
           <p className="mt-4 text-base text-sand/85 sm:text-lg">
-            {siteConfig.estimateCta} for lawn work, or {siteConfig.contactCta} with a question.
+            {isQuoteFormPublic()
+              ? `${siteConfig.estimateCta} for lawn work, or ${siteConfig.contactCta} with a question.`
+              : `${siteConfig.contactCta} for lawn work or a question.`}
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <ButtonLink href={siteConfig.quoteHref}>{siteConfig.estimateCta}</ButtonLink>
+            {isQuoteFormPublic() ? (
+              <ButtonLink href={siteConfig.quoteHref}>{siteConfig.estimateCta}</ButtonLink>
+            ) : null}
             <ButtonLink
               href={siteConfig.contactHref}
               variant="secondary"

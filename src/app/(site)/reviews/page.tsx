@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/components/ui/button-link";
 import { Section, SectionHeading } from "@/components/ui/section";
+import { isQuoteFormPublic } from "@/config/jobber";
 import { siteConfig } from "@/config/site";
 import { reviews } from "@/data/reviews";
 import { createPageMetadata } from "@/lib/metadata";
@@ -35,7 +36,11 @@ export default function ReviewsPage() {
           ))}
         </ul>
         <div className="mt-10">
-          <ButtonLink href={siteConfig.quoteHref}>{siteConfig.estimateCta}</ButtonLink>
+          {isQuoteFormPublic() ? (
+            <ButtonLink href={siteConfig.quoteHref}>{siteConfig.estimateCta}</ButtonLink>
+          ) : (
+            <ButtonLink href={siteConfig.contactHref}>{siteConfig.contactCta}</ButtonLink>
+          )}
         </div>
       </Section>
     </>
