@@ -28,7 +28,7 @@ See `.env.example`.
 | `SUPABASE_SERVICE_ROLE_KEY` | Server-only lead inserts & uploads |
 | `METROMOWCREW_TENANT_ID` | `select id from tenants where slug = 'metromowcrew'` (legacy `WEIDNER_TENANT_ID` still works) |
 | `RESEND_API_KEY` / `EMAIL_FROM` / `ADMIN_NOTIFY_EMAIL` | Transactional email |
-| `YARDQUOTE_WIDGET_ENABLED` | `true` shows the instant quote widget on `/request-quote`. `false` or unset shows the Jobber form. Redeploy after changing it. |
+| `YARDQUOTE_WIDGET_ENABLED` | Unset or `true` shows the instant quote widget on `/request-quote`. `false` turns it off. Redeploy after changing it. |
 | `NEXT_PUBLIC_YARDQUOTE_ORIGIN` | YardQuote app origin, no trailing slash. Required when the widget is on. |
 | `NEXT_PUBLIC_JOBBER_EMBED_SRC` | Jobber request form iframe src (or full Copy code HTML) for `/request-quote` when the widget is off |
 | `NEXT_PUBLIC_JOBBER_REQUEST_URL` | Optional Jobber request URL if the embed is blocked |

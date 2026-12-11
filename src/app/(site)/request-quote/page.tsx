@@ -55,8 +55,12 @@ export default function RequestQuotePage() {
         <div className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-8">
           {widgetOn ? (
             <YardQuoteEmbed origin={yardQuoteOrigin()} tenant="metro-mow" />
-          ) : (
+          ) : jobber.isLive ? (
             <JobberRequestForm embedSrc={jobber.embedSrc} requestUrl={jobber.requestUrl} />
+          ) : (
+            <p className="text-sm text-muted">
+              Call {siteConfig.phoneDisplay} and Barry will quote the property.
+            </p>
           )}
         </div>
       </Section>

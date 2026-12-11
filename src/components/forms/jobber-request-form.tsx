@@ -2,7 +2,6 @@
 
 import { useCallback, useState } from "react";
 import { ButtonLink } from "@/components/ui/button-link";
-import { JobberDemoForm } from "@/components/forms/jobber-demo-form";
 import { siteConfig } from "@/config/site";
 
 type JobberRequestFormProps = {
@@ -17,20 +16,13 @@ export function JobberRequestForm({ embedSrc, requestUrl }: JobberRequestFormPro
   if (!embedSrc || embedFailed) {
     return (
       <div className="space-y-5">
-        {!embedSrc ? (
-          <p className="inline-flex rounded-full bg-brand-gold/25 px-3 py-1 text-xs font-bold tracking-wide text-evergreen-deep uppercase">
-            Demo preview — not submitted
-          </p>
-        ) : (
-          <p className="rounded-md border border-border bg-sand/60 px-3 py-2 text-sm text-muted">
-            The Jobber form could not load in this page. Open it in a new tab
-            instead, or call {siteConfig.phoneDisplay}.
-          </p>
-        )}
+        <p className="rounded-md border border-border bg-sand/60 px-3 py-2 text-sm text-muted">
+          The Jobber form could not load in this page. Open it in a new tab
+          instead, or call {siteConfig.phoneDisplay}.
+        </p>
         {requestUrl ? (
           <ButtonLink href={requestUrl}>Open Jobber request form</ButtonLink>
         ) : null}
-        {!embedSrc ? <JobberDemoForm /> : null}
       </div>
     );
   }

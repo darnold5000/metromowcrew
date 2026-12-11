@@ -15,15 +15,17 @@ describe("parseJobberEmbedSrc", () => {
     );
   });
 
-  it("turns the instant quote widget on only for an explicit on value", () => {
+  it("shows the instant quote widget unless the switch is explicitly off", () => {
+    expect(isYardQuoteWidgetEnabled(undefined)).toBe(true);
+    expect(isYardQuoteWidgetEnabled("")).toBe(true);
     expect(isYardQuoteWidgetEnabled("true")).toBe(true);
     expect(isYardQuoteWidgetEnabled("on")).toBe(true);
     expect(isYardQuoteWidgetEnabled("1")).toBe(true);
     expect(isYardQuoteWidgetEnabled("yes")).toBe(true);
     expect(isYardQuoteWidgetEnabled("false")).toBe(false);
     expect(isYardQuoteWidgetEnabled("off")).toBe(false);
-    expect(isYardQuoteWidgetEnabled("")).toBe(false);
-    expect(isYardQuoteWidgetEnabled(undefined)).toBe(false);
+    expect(isYardQuoteWidgetEnabled("0")).toBe(false);
+    expect(isYardQuoteWidgetEnabled("no")).toBe(false);
   });
 
   it("rejects non-Jobber hosts", () => {

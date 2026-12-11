@@ -16,7 +16,7 @@ NEXT_PUBLIC_JOBBER_REQUEST_URL=<optional Client Hub request URL>
 
 Restart `npm run dev` after changing env.
 
-Until those vars are set, `/request-quote` is hidden from the public site (navigation, calls to action, and the page itself). The demo form code stays in the repo and is not shown.
+The quote page shows the instant quote widget unless `YARDQUOTE_WIDGET_ENABLED=false`. With the widget off and a Jobber embed URL set, the page shows that Jobber form. There is no demo preview form.
 
 ## Two forms — do not duplicate
 

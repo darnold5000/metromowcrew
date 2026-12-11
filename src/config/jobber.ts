@@ -61,13 +61,16 @@ export function isQuoteFormPublic(): boolean {
 
 /**
  * Instant quote widget on /request-quote.
- * Set YARDQUOTE_WIDGET_ENABLED=true in Vercel, then redeploy.
- * false, 0, off, or unset shows the Jobber request form instead.
+ * Unset, true, on, or 1 shows the widget.
+ * false, off, or 0 turns it off. Redeploy after changing it in Vercel.
+ * The off state uses a live Jobber embed when one is configured. It never shows the demo preview form.
  */
 export function isYardQuoteWidgetEnabled(
   raw: string | undefined = process.env.YARDQUOTE_WIDGET_ENABLED,
 ): boolean {
   const value = raw?.trim().toLowerCase();
+  if (!value) return true;
+  if (value === "0" || value === "false" || value === "off" || value === "no") return false;
   return value === "1" || value === "true" || value === "on" || value === "yes";
 }
 
