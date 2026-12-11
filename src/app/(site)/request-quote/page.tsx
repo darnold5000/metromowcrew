@@ -2,8 +2,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FormChoice } from "@/components/forms/form-choice";
 import { JobberRequestForm } from "@/components/forms/jobber-request-form";
+import { YardQuoteEmbed } from "@/components/forms/yardquote-embed";
 import { Section, SectionHeading } from "@/components/ui/section";
-import { getJobberConfig, isQuoteFormPublic, jobberQuoteCopy } from "@/config/jobber";
+import {
+  getJobberConfig,
+  isQuoteFormPublic,
+  isYardQuoteWidgetEnabled,
+  jobberQuoteCopy,
+  yardQuoteOrigin,
+} from "@/config/jobber";
 import { siteConfig } from "@/config/site";
 import { createPageMetadata } from "@/lib/metadata";
 
@@ -23,6 +30,8 @@ export function generateMetadata(): Metadata {
 
 export default function RequestQuotePage() {
   if (!isQuoteFormPublic()) notFound();
+
+  const widgetOn = isYardQuoteWidgetEnabled();
   const jobber = getJobberConfig();
 
   return (
@@ -31,17 +40,24 @@ export default function RequestQuotePage() {
         <SectionHeading
           eyebrow={jobberQuoteCopy.eyebrow}
           title={jobberQuoteCopy.headline}
-          description={jobberQuoteCopy.explanation}
+          description={
+            widgetOn
+              ? jobberQuoteCopy.explanation
+              : "Send the property details and the work you want. Barry gets the request in Jobber. For a general question, use Contact Us instead."
+          }
         />
         <FormChoice active="quote" />
-        <p className="mt-6 max-w-2xl text-sm text-muted">{jobberQuoteCopy.addressNote}</p>
+        {widgetOn ? (
+          <p className="mt-6 max-w-2xl text-sm text-muted">{jobberQuoteCopy.addressNote}</p>
+        ) : null}
       </Section>
       <Section className="pt-8 pb-28 lg:pb-20">
         <div className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-8">
-          <JobberRequestForm
-            embedSrc={jobber.embedSrc}
-            requestUrl={jobber.requestUrl}
-          />
+          {widgetOn ? (
+            <YardQuoteEmbed origin={yardQuoteOrigin()} tenant="metro-mow" />
+          ) : (
+            <JobberRequestForm embedSrc={jobber.embedSrc} requestUrl={jobber.requestUrl} />
+          )}
         </div>
       </Section>
     </>

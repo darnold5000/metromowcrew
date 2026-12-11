@@ -3,6 +3,12 @@ import type { NextConfig } from "next";
 import { isQuoteFormPublic } from "./src/config/jobber";
 import { allowIndexing } from "./src/config/site";
 
+function quoteFrameSrc(): string {
+  const origin = process.env.NEXT_PUBLIC_YARDQUOTE_ORIGIN?.trim().replace(/\/$/, "");
+  const extra = origin ? ` ${origin}` : "";
+  return `frame-src 'self' https://clienthub.getjobber.com https://www.jobberonline.com${extra}; frame-ancestors 'self'`;
+}
+
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
@@ -48,8 +54,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Content-Security-Policy",
-            value:
-              "frame-src 'self' https://clienthub.getjobber.com https://www.jobberonline.com; frame-ancestors 'self'",
+            value: quoteFrameSrc(),
           },
         ],
       },

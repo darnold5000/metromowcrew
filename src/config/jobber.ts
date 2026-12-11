@@ -54,17 +54,33 @@ export function getJobberConfig() {
   } as const;
 }
 
-/** Public quote page and quote links stay hidden until a Jobber embed URL is configured. */
+/** The public quote page stays up. The instant widget is a separate switch. */
 export function isQuoteFormPublic(): boolean {
-  return getJobberConfig().isLive;
+  return true;
+}
+
+/**
+ * Instant quote widget on /request-quote.
+ * Set YARDQUOTE_WIDGET_ENABLED=true in Vercel, then redeploy.
+ * false, 0, off, or unset shows the Jobber request form instead.
+ */
+export function isYardQuoteWidgetEnabled(
+  raw: string | undefined = process.env.YARDQUOTE_WIDGET_ENABLED,
+): boolean {
+  const value = raw?.trim().toLowerCase();
+  return value === "1" || value === "true" || value === "on" || value === "yes";
+}
+
+export function yardQuoteOrigin(): string {
+  return (process.env.NEXT_PUBLIC_YARDQUOTE_ORIGIN || "http://localhost:3310").replace(/\/$/, "");
 }
 
 export const jobberQuoteCopy = {
   eyebrow: "Free quote",
   headline: "Get Your Free Lawn Care Quote",
   explanation:
-    "Use this form for lawn care requests. Submissions go to our Jobber account so we can follow up with a quote. Jobber usually asks for a property address so we know where to price the job — you can adjust required fields in Jobber settings. For general questions, use Contact Us instead.",
+    "Enter your address, confirm the property outline, and get an instant price for mowing, leaf cleanup, snow, or pet waste. Barry follows up to confirm. For a general question, use Contact Us instead.",
   addressNote:
-    "A property address is normally required to build an accurate quote and schedule a visit.",
+    "The price is an estimate from an aerial measurement. We'll confirm it before the first visit.",
   cta: "Get a Free Quote",
 } as const;

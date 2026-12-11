@@ -28,7 +28,9 @@ See `.env.example`.
 | `SUPABASE_SERVICE_ROLE_KEY` | Server-only lead inserts & uploads |
 | `METROMOWCREW_TENANT_ID` | `select id from tenants where slug = 'metromowcrew'` (legacy `WEIDNER_TENANT_ID` still works) |
 | `RESEND_API_KEY` / `EMAIL_FROM` / `ADMIN_NOTIFY_EMAIL` | Transactional email |
-| `NEXT_PUBLIC_JOBBER_EMBED_SRC` | Jobber request form iframe src (or full Copy code HTML) for `/request-quote` |
+| `YARDQUOTE_WIDGET_ENABLED` | `true` shows the instant quote widget on `/request-quote`. `false` or unset shows the Jobber form. Redeploy after changing it. |
+| `NEXT_PUBLIC_YARDQUOTE_ORIGIN` | YardQuote app origin, no trailing slash. Required when the widget is on. |
+| `NEXT_PUBLIC_JOBBER_EMBED_SRC` | Jobber request form iframe src (or full Copy code HTML) for `/request-quote` when the widget is off |
 | `NEXT_PUBLIC_JOBBER_REQUEST_URL` | Optional Jobber request URL if the embed is blocked |
 
 Public pages are indexable on `https://www.metromowcrew.com`. Localhost, preview deploys, and `*.vercel.app` stay `noindex`. `/admin`, `/login`, `/api`, and the quote form (until Jobber is configured) stay `noindex`. Set `NEXT_PUBLIC_SITE_URL` on Vercel to `https://www.metromowcrew.com`. `NEXT_PUBLIC_ALLOW_INDEXING=false` forces noindex.
