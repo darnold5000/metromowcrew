@@ -19,7 +19,7 @@ export function HomeServiceRow() {
               className="min-w-0"
             >
               <Link
-                href={`/services/${service.slug}`}
+                href={service.slug === "pet-waste-pickup" ? "/pet-waste-cleanup" : `/services/${service.slug}`}
                 className="group flex flex-col items-center text-center"
               >
                 <div className="relative aspect-[4/5] w-full max-w-[11rem] overflow-hidden rounded-2xl bg-sand shadow-md ring-1 ring-border transition group-hover:-translate-y-0.5 group-hover:shadow-lg sm:max-w-none">

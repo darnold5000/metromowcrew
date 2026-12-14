@@ -159,7 +159,7 @@ export const services: Service[] = [
     group: "lawn-landscaping",
     ...serviceCopy(
       "Pet Waste Pick-up",
-      "Scheduled pet waste pick-up for residential yards. Request an estimate and we’ll confirm a visit for your property.",
+      "Scheduled pet waste pick-up for residential yards. See visit plans and send a work request — Metro Mow Crew follows up to confirm.",
     ),
     image: imageAssets.projects.petWastePickup,
     imageAlt: "Pet waste pick-up bin and rake on a residential lawn",

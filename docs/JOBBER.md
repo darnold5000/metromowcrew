@@ -22,7 +22,8 @@ The quote page shows the instant quote widget unless `YARDQUOTE_WIDGET_ENABLED=f
 
 | Path | Use | Destination |
 |------|-----|-------------|
-| `/request-quote` | Lawn work quotes | Jobber only |
+| `/request-quote` | Lawn work quotes | YardQuote widget and/or Jobber iframe (env) |
+| `/pet-waste-cleanup` | Pet waste service requests | Owner’s Jobber embedded work request (fixed URL in `src/config/jobber-pet-waste.ts`) |
 | `/contact` | Questions / talk with the owner | Custom contact form (email/ops). UTM stored here. |
 
 Do not POST quote requests to `/api/contact` or `/api/estimate`. Jobber iframe conversions are **not** assumed in site UTM tracking until verified.

@@ -3,6 +3,7 @@ import { MapPin, Phone } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button-link";
 import { HomeServiceRow } from "@/components/home/home-service-row";
 import { HomeWhyChoose } from "@/components/home/home-why-choose";
+import { PetWastePromo } from "@/components/home/pet-waste-promo";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { imageAssets } from "@/config/assets";
 import { isQuoteFormPublic } from "@/config/jobber";
@@ -60,6 +61,8 @@ export default function HomePage() {
       </section>
 
       <HomeServiceRow />
+
+      <PetWastePromo />
 
       <HomeWhyChoose />
 

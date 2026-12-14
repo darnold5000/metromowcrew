@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(isQuoteFormPublic() ? ["/request-quote"] : []),
     "/contact",
     "/faq",
+    "/pet-waste-cleanup",
     "/privacy",
     "/terms",
   ];
