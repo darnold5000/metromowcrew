@@ -1,5 +1,5 @@
 import { ButtonLink } from "@/components/ui/button-link";
-import { isQuoteFormPublic } from "@/config/jobber";
+import { isJobberWorkRequestEmbedPublic, isQuoteFormPublic } from "@/config/jobber";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -57,8 +57,9 @@ export function FormChoice({ active, className }: FormChoiceProps) {
           {siteConfig.contactCta}
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-muted">
-          General questions, scheduling, or talk with the owner. This Jobber
-          work request is separate from the instant lawn quote form.
+          {isJobberWorkRequestEmbedPublic()
+            ? "General questions, scheduling, or talk with the owner. This Jobber work request is separate from the instant lawn quote form."
+            : "General questions or talk with the owner. This uses our website contact form and does not create a Jobber quote request."}
         </p>
         {active === "contact" ? (
           <p className="mt-4 text-sm font-semibold text-evergreen">

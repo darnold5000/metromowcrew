@@ -4,8 +4,7 @@ import { PetWastePlanCards } from "@/components/pet-waste/pet-waste-plan-cards";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { imageAssets } from "@/config/assets";
-
-const PET_FORM_HREF = "/pet-waste-cleanup#pet-waste-request-form";
+import { siteConfig } from "@/config/site";
 
 export function PetWastePromo() {
   return (
@@ -14,7 +13,7 @@ export function PetWastePromo() {
         <div className="min-w-0">
           <SectionHeading title="Pet Waste Cleanup" />
           <PetWastePlanCards />
-          <ButtonLink href={PET_FORM_HREF} className="mt-4 px-4 py-2 text-sm">
+          <ButtonLink href={siteConfig.contactHref} className="mt-4 px-4 py-2 text-sm">
             Book now
           </ButtonLink>
         </div>

@@ -78,7 +78,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               {service.slug === "pet-waste-pickup" ? (
-                <ButtonLink href="/pet-waste-cleanup#pet-waste-request-form">Request Pet Waste Service</ButtonLink>
+                <ButtonLink href={siteConfig.contactHref}>{siteConfig.contactCta}</ButtonLink>
               ) : isQuoteFormPublic() ? (
                 <ButtonLink href={siteConfig.quoteHref}>{siteConfig.estimateCta}</ButtonLink>
               ) : (
@@ -188,7 +188,7 @@ export default async function ServiceDetailPage({ params }: Props) {
           <ButtonLink
             href={
               service.slug === "pet-waste-pickup"
-                ? "/pet-waste-cleanup#pet-waste-request-form"
+                ? siteConfig.contactHref
                 : isQuoteFormPublic()
                   ? siteConfig.quoteHref
                   : siteConfig.contactHref
@@ -196,7 +196,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             className="mt-6"
           >
             {service.slug === "pet-waste-pickup"
-              ? "Request Pet Waste Service"
+              ? siteConfig.contactCta
               : isQuoteFormPublic()
                 ? siteConfig.estimateCta
                 : siteConfig.contactCta}

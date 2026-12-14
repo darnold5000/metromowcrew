@@ -1,4 +1,4 @@
-import { isQuoteFormPublic } from "@/config/jobber";
+import { isJobberWorkRequestEmbedPublic, isQuoteFormPublic } from "@/config/jobber";
 import { siteConfig } from "@/config/site";
 import { getActiveServices } from "@/data/services";
 
@@ -24,7 +24,9 @@ export const faqs: FaqItem[] = [
         },
         {
           question: "What’s the difference between quote and contact?",
-          answer: `${siteConfig.estimateCta} is the instant quote flow for mowing and related services. ${siteConfig.contactCta} is a Jobber work request for general questions and other needs. They use different forms in Jobber.`,
+          answer: isJobberWorkRequestEmbedPublic()
+            ? `${siteConfig.estimateCta} is the instant quote flow for mowing and related services. ${siteConfig.contactCta} is a Jobber work request for general questions and other needs. They use different forms in Jobber.`
+            : `${siteConfig.estimateCta} is for service quotes in Jobber. ${siteConfig.contactCta} is the website inquiry form for questions. Jobber submissions are not copied into the contact form.`,
         },
       ]
     : [

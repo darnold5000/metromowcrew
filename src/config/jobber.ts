@@ -65,6 +65,19 @@ export function isQuoteFormPublic(): boolean {
  * false, off, or 0 turns it off. Redeploy after changing it in Vercel.
  * The off state uses a live Jobber embed when one is configured. It never shows the demo preview form.
  */
+/**
+ * Inline Jobber work request embeds on /contact and /pet-waste-cleanup.
+ * Embed components stay in the repo; set NEXT_PUBLIC_JOBBER_WORK_REQUEST_EMBED_PUBLIC=true to show them.
+ */
+export function isJobberWorkRequestEmbedPublic(
+  raw: string | undefined = process.env.NEXT_PUBLIC_JOBBER_WORK_REQUEST_EMBED_PUBLIC,
+): boolean {
+  const value = raw?.trim().toLowerCase();
+  if (!value) return false;
+  if (value === "0" || value === "false" || value === "off" || value === "no") return false;
+  return value === "1" || value === "true" || value === "on" || value === "yes";
+}
+
 export function isYardQuoteWidgetEnabled(
   raw: string | undefined = process.env.YARDQUOTE_WIDGET_ENABLED,
 ): boolean {

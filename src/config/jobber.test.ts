@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { isYardQuoteWidgetEnabled, parseJobberEmbedSrc } from "./jobber";
+import {
+  isJobberWorkRequestEmbedPublic,
+  isYardQuoteWidgetEnabled,
+  parseJobberEmbedSrc,
+} from "./jobber";
 
 describe("parseJobberEmbedSrc", () => {
   it("accepts a Client Hub request URL", () => {
@@ -13,6 +17,14 @@ describe("parseJobberEmbedSrc", () => {
     expect(parseJobberEmbedSrc(html)).toBe(
       "https://clienthub.getjobber.com/client_hubs/abc/public/work_request/new?source=embed",
     );
+  });
+
+  it("hides inline Jobber work request embeds unless explicitly enabled", () => {
+    expect(isJobberWorkRequestEmbedPublic(undefined)).toBe(false);
+    expect(isJobberWorkRequestEmbedPublic("")).toBe(false);
+    expect(isJobberWorkRequestEmbedPublic("true")).toBe(true);
+    expect(isJobberWorkRequestEmbedPublic("1")).toBe(true);
+    expect(isJobberWorkRequestEmbedPublic("false")).toBe(false);
   });
 
   it("shows the instant quote widget unless the switch is explicitly off", () => {
