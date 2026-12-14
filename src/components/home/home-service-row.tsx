@@ -1,6 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ButtonLink } from "@/components/ui/button-link";
+import { siteConfig } from "@/config/site";
 import { getHomeFeaturedServices } from "@/data/services";
+
+function bookHref(slug: string): string {
+  return slug === "pet-waste-pickup" ? "/pet-waste-cleanup#pet-waste-request-form" : siteConfig.contactHref;
+}
 
 export function HomeServiceRow() {
   const services = getHomeFeaturedServices();
@@ -14,13 +20,10 @@ export function HomeServiceRow() {
         </h2>
         <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
           {services.map((service) => (
-            <li
-              key={service.slug}
-              className="min-w-0"
-            >
+            <li key={service.slug} className="flex min-w-0 flex-col items-center text-center">
               <Link
-                href={service.slug === "pet-waste-pickup" ? "/pet-waste-cleanup" : `/services/${service.slug}`}
-                className="group flex flex-col items-center text-center"
+                href={`/services/${service.slug}`}
+                className="group flex w-full flex-col items-center"
               >
                 <div className="relative aspect-[4/5] w-full max-w-[11rem] overflow-hidden rounded-2xl bg-sand shadow-md ring-1 ring-border transition group-hover:-translate-y-0.5 group-hover:shadow-lg sm:max-w-none">
                   <Image
@@ -35,6 +38,9 @@ export function HomeServiceRow() {
                   {service.name}
                 </p>
               </Link>
+              <ButtonLink href={bookHref(service.slug)} variant="secondary" className="mt-3 px-4 py-2 text-sm">
+                Book now
+              </ButtonLink>
             </li>
           ))}
         </ul>

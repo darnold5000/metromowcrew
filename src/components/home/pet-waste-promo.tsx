@@ -5,6 +5,8 @@ import { Section, SectionHeading } from "@/components/ui/section";
 import { imageAssets } from "@/config/assets";
 import { petWastePlans } from "@/config/jobber-pet-waste";
 
+const PET_FORM_HREF = "/pet-waste-cleanup#pet-waste-request-form";
+
 export function PetWastePromo() {
   return (
     <Section className="bg-leaf-soft">
@@ -19,23 +21,19 @@ export function PetWastePromo() {
           />
         </div>
         <div className="lg:order-1">
-          <SectionHeading
-            eyebrow="New"
-            title="Pet Waste Cleanup"
-            description="Scheduled pick-up for residential yards. Request service online — Metro Mow Crew follows up to confirm."
-          />
-          <ul className="mt-6 space-y-3 text-sm text-muted">
+          <SectionHeading title="Pet Waste Cleanup" />
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             {petWastePlans.map((plan) => (
-              <li key={plan.visits} className="flex flex-wrap items-baseline gap-x-2">
-                <span className="font-semibold text-evergreen">{plan.visits}</span>
-                <span>({plan.schedule})</span>
-                <span className="font-display text-lg text-brand-gold">{plan.price}</span>
+              <li key={plan.visits} className="rounded-xl border border-border bg-surface p-4 shadow-sm">
+                <p className="font-display text-lg font-semibold text-evergreen-deep">{plan.visits}</p>
+                <p className="mt-1 text-sm text-muted">{plan.schedule}</p>
+                <p className="mt-3 font-display text-2xl text-brand-gold">{plan.price}</p>
+                <ButtonLink href={PET_FORM_HREF} className="mt-4 w-full sm:w-auto">
+                  Book now
+                </ButtonLink>
               </li>
             ))}
           </ul>
-          <ButtonLink href="/pet-waste-cleanup#pet-waste-request-form" className="mt-6">
-            Request Pet Waste Service
-          </ButtonLink>
         </div>
       </div>
     </Section>

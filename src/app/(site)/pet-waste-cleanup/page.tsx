@@ -27,12 +27,9 @@ export default function PetWasteCleanupPage() {
             <p className="text-sm font-semibold uppercase tracking-wide text-leaf">Pet waste cleanup</p>
             <h1 className="mt-2 font-display text-4xl text-evergreen-deep sm:text-5xl">Pet Waste Cleanup</h1>
             <p className="mt-4 text-lg leading-relaxed text-muted">
-              Keep your yard clean with scheduled pet waste pick-up from {siteConfig.name}. Choose a visit plan below,
-              then send a request. Metro Mow Crew will follow up to confirm your property and start date.
+              Keep your yard clean with scheduled pet waste pick-up from {siteConfig.name}. Choose a visit plan below and
+              book when you are ready.
             </p>
-            <ButtonLink href={`#${FORM_SECTION_ID}`} className="mt-6">
-              Request Pet Waste Service
-            </ButtonLink>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
             <Image
@@ -48,26 +45,19 @@ export default function PetWasteCleanupPage() {
       </Section>
 
       <Section>
-        <SectionHeading
-          title="Visit plans"
-          description="These are the schedules Metro Mow Crew offers. Mention the plan you want when you submit the request form."
-        />
+        <SectionHeading title="Visit plans" />
         <ul className="mt-8 grid gap-4 sm:grid-cols-2">
           {petWastePlans.map((plan) => (
             <li key={plan.visits} className="rounded-xl border border-border bg-surface p-5 shadow-sm">
               <p className="font-display text-xl font-semibold text-evergreen-deep">{plan.visits}</p>
               <p className="mt-1 text-sm text-muted">{plan.schedule}</p>
               <p className="mt-4 font-display text-3xl text-brand-gold">{plan.price}</p>
+              <ButtonLink href={`#${FORM_SECTION_ID}`} className="mt-4">
+                Book now
+              </ButtonLink>
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-sm text-muted">
-          Prices are listed as provided by Metro Mow Crew. How you are billed (per visit, weekly, monthly, or other)
-          is not specified on this page — the company will confirm when they follow up.
-        </p>
-        <ButtonLink href={`#${FORM_SECTION_ID}`} className="mt-6">
-          Request Pet Waste Service
-        </ButtonLink>
       </Section>
 
       <Section id={FORM_SECTION_ID} className="scroll-mt-24 bg-surface pb-20 pt-4 sm:scroll-mt-28">
