@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { JobberWorkRequestEmbed } from "@/components/forms/jobber-work-request-embed";
 import { PetWastePlanCards } from "@/components/pet-waste/pet-waste-plan-cards";
-import { Section, SectionHeading } from "@/components/ui/section";
+import { Section } from "@/components/ui/section";
 import { imageAssets } from "@/config/assets";
 import { siteConfig } from "@/config/site";
 import { createPageMetadata } from "@/lib/metadata";
@@ -19,19 +19,20 @@ export const metadata = createPageMetadata({
 
 export default function PetWasteCleanupPage() {
   return (
-    <>
-      <Section className="bg-sand/40 pt-14 sm:pt-16">
-        <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-10 xl:gap-12">
-          <div className="min-w-0">
-            <p className="text-sm font-semibold uppercase tracking-wide text-leaf">Pet waste cleanup</p>
-            <h1 className="mt-2 font-display text-4xl text-evergreen-deep sm:text-5xl">Pet Waste Cleanup</h1>
-            <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
-              Keep your yard clean with scheduled pet waste pick-up from {siteConfig.name}. Choose a visit plan and book
-              when you are ready.
-            </p>
-            <PetWastePlanCards formHref={`#${FORM_SECTION_ID}`} />
-          </div>
-          <div className="relative aspect-[4/3] min-h-[14rem] overflow-hidden rounded-xl lg:sticky lg:top-24">
+    <Section className="bg-sand/40 py-8 pt-12 sm:py-10 sm:pt-14">
+      <div className="grid items-start gap-6 lg:grid-cols-2 lg:gap-8">
+        <div className="min-w-0">
+          <p className="text-sm font-semibold uppercase tracking-wide text-leaf">Pet waste cleanup</p>
+          <h1 className="mt-1 font-display text-3xl text-evergreen-deep sm:text-4xl">Pet Waste Cleanup</h1>
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">
+            Keep your yard clean with scheduled pet waste pick-up from {siteConfig.name}. Pick a visit plan and submit
+            the form.
+          </p>
+          <PetWastePlanCards />
+        </div>
+
+        <div className="flex min-w-0 flex-col gap-4">
+          <div className="relative aspect-[16/10] max-h-44 w-full overflow-hidden rounded-xl sm:max-h-52">
             <Image
               src={imageAssets.projects.petWastePickup}
               alt="Pet waste pick-up on a residential lawn"
@@ -41,29 +42,30 @@ export default function PetWasteCleanupPage() {
               priority
             />
           </div>
-        </div>
-      </Section>
 
-      <Section id={FORM_SECTION_ID} className="scroll-mt-24 bg-surface pb-20 pt-4 sm:scroll-mt-28">
-        <SectionHeading
-          title="Request pet waste service"
-          description="This Jobber form sends a work request to Metro Mow Crew. Submitting does not automatically confirm service, set up recurring visits, or charge a card. The company will follow up about your estimate and schedule."
-        />
-        <div className="mt-8 min-w-0 rounded-2xl border border-border bg-white p-4 shadow-sm sm:p-6">
-          <JobberWorkRequestEmbed />
+          <div id={FORM_SECTION_ID} className="scroll-mt-20">
+            <h2 className="font-display text-2xl text-evergreen-deep sm:text-3xl">Request pet waste service</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              This Jobber form sends a work request to Metro Mow Crew. Submitting does not automatically confirm service,
+              set up recurring visits, or charge a card. The company will follow up about your estimate and schedule.
+            </p>
+            <div className="mt-4 min-w-0 rounded-2xl border border-border bg-white p-3 shadow-sm sm:p-4">
+              <JobberWorkRequestEmbed />
+            </div>
+            <p className="mt-3 text-xs text-muted sm:text-sm">
+              Prefer to talk first?{" "}
+              <Link href={siteConfig.phoneHref} className="font-semibold text-evergreen hover:underline">
+                Call {siteConfig.phoneDisplay}
+              </Link>{" "}
+              or{" "}
+              <Link href={siteConfig.contactHref} className="font-semibold text-evergreen hover:underline">
+                Contact Us
+              </Link>
+              .
+            </p>
+          </div>
         </div>
-        <p className="mt-4 text-sm text-muted">
-          Prefer to talk first?{" "}
-          <Link href={siteConfig.phoneHref} className="font-semibold text-evergreen hover:underline">
-            Call {siteConfig.phoneDisplay}
-          </Link>{" "}
-          or use{" "}
-          <Link href={siteConfig.contactHref} className="font-semibold text-evergreen hover:underline">
-            Contact Us
-          </Link>{" "}
-          for general questions (that form does not replace this Jobber request).
-        </p>
-      </Section>
-    </>
+      </div>
+    </Section>
   );
 }

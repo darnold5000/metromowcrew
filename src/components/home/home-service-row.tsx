@@ -38,7 +38,7 @@ export function HomeServiceRow() {
                   {service.name}
                 </p>
               </Link>
-              <ButtonLink href={bookHref(service.slug)} variant="secondary" className="mt-3 px-4 py-2 text-sm">
+              <ButtonLink href={bookHref(service.slug)} variant="secondary" className="mt-2 px-3 py-1.5 text-xs">
                 Book now
               </ButtonLink>
             </li>
