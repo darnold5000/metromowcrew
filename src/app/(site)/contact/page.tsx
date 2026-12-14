@@ -1,5 +1,6 @@
 import { FormChoice } from "@/components/forms/form-choice";
-import { ContactForm } from "@/components/forms/contact-form";
+import { JobberWorkRequestEmbed } from "@/components/forms/jobber-work-request-embed";
+import { METRO_MOW_GENERAL_JOBBER } from "@/config/jobber-pet-waste";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { isQuoteFormPublic } from "@/config/jobber";
 import { siteConfig } from "@/config/site";
@@ -21,8 +22,8 @@ export default function ContactPage() {
           title="Questions or a conversation with the owner"
           description={
             isQuoteFormPublic()
-              ? "Use this page for general questions. For mowing, mulching, aeration, or a clean-up quote, use Get a Free Quote instead so the request goes to Jobber."
-              : "Use this page for questions and lawn work. We’ll follow up with a quote."
+              ? "Submit a general work request here. For mowing, mulching, aeration, or a clean-up quote with an instant price, use Get a Free Quote."
+              : "Submit a request or question below. We’ll follow up soon."
           }
         />
         <FormChoice active="contact" />
@@ -52,15 +53,16 @@ export default function ContactPage() {
           </div>
           <div className="rounded-xl border border-border bg-surface p-6 sm:p-8">
             <h2 className="font-display text-2xl text-evergreen-deep">
-              Send a message
+              Send a request
             </h2>
             <p className="mt-2 text-sm text-muted">
-              {isQuoteFormPublic()
-                ? "This form notifies our team. It does not create a Jobber quote request."
-                : "This form notifies our team. We’ll follow up about your lawn or your question."}
+              This form goes to Metro Mow Crew in Jobber. Barry or the team will follow up.
             </p>
             <div className="mt-6">
-              <ContactForm />
+              <JobberWorkRequestEmbed
+                clientHubId={METRO_MOW_GENERAL_JOBBER.clientHubId}
+                formUrl={METRO_MOW_GENERAL_JOBBER.formUrl}
+              />
             </div>
           </div>
         </div>
