@@ -65,58 +65,31 @@ export default async function ServiceDetailPage({ params }: Props) {
           <span className="mx-2 text-muted">/</span>
           <span className="text-evergreen">{service.name}</span>
         </p>
-        <div className="mt-6 grid items-start gap-8 lg:grid-cols-2 lg:gap-10">
-          <div>
-            {service.status === "coming_soon" ? (
-              <p className="mb-3 inline-flex rounded-md bg-sand px-2 py-1 text-xs font-semibold text-evergreen">
-                {service.statusNote}
-              </p>
-            ) : null}
-            <h1 className="font-display text-4xl text-evergreen-deep sm:text-5xl">
-              {service.name}
-            </h1>
-            <p className="mt-5 text-lg leading-relaxed text-muted">
-              {service.description}
-            </p>
-            {service.slug === "lawn-mowing" ? (
-              <p className="mt-5 text-sm text-muted">
+        {service.slug === "lawn-mowing" ? (
+          <div className="mt-6 grid items-center gap-8 lg:grid-cols-2 lg:gap-x-10 lg:gap-y-6">
+            <div className="order-1">
+              <h1 className="font-display text-4xl text-evergreen-deep sm:text-5xl">{service.name}</h1>
+              <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted">{service.description}</p>
+              <p className="mt-4 text-sm text-muted">
                 Prefer to talk first?{" "}
                 <Link href={siteConfig.phoneHref} className="font-semibold text-evergreen hover:underline">
                   Call {siteConfig.phoneDisplay}
                 </Link>
               </p>
-            ) : null}
-            {service.slug !== "lawn-mowing" ? (
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                {service.slug === "pet-waste-pickup" ? (
-                  <ButtonLink href={siteConfig.petWasteBookHref}>Book now</ButtonLink>
-                ) : isQuoteFormPublic() ? (
-                  <ButtonLink href={siteConfig.quoteHref}>{siteConfig.estimateCta}</ButtonLink>
-                ) : (
-                  <ButtonLink href={siteConfig.contactHref}>{siteConfig.contactCta}</ButtonLink>
-                )}
-                <ButtonLink href={siteConfig.phoneHref} variant="secondary">
-                  Call {siteConfig.phoneDisplay}
-                </ButtonLink>
-              </div>
-            ) : null}
-            {service.slug === "lawn-mowing" ? (
-              <div className="relative mt-6 hidden aspect-[16/9] overflow-hidden rounded-xl lg:block">
-                <Image
-                  src={service.image}
-                  alt={service.imageAlt}
-                  fill
-                  className="object-cover"
-                  sizes="50vw"
-                  priority
-                />
-              </div>
-            ) : null}
-          </div>
-          {service.slug === "lawn-mowing" ? (
+            </div>
+            <div className="relative order-3 mx-auto aspect-[4/3] w-full max-w-lg overflow-hidden rounded-2xl shadow-md ring-1 ring-border lg:order-2">
+              <Image
+                src={service.image}
+                alt={service.imageAlt}
+                fill
+                className="object-cover object-center"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                priority
+              />
+            </div>
             <div
               id="weekly-mowing-request"
-              className="scroll-mt-24 rounded-2xl border border-border bg-white p-5 shadow-sm sm:p-6"
+              className="order-2 scroll-mt-24 rounded-2xl border border-border bg-white p-5 shadow-sm sm:p-6 lg:order-3"
             >
               <h2 className="font-display text-2xl text-evergreen-deep">Weekly mowing</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -129,19 +102,42 @@ export default async function ServiceDetailPage({ params }: Props) {
                 />
               </div>
             </div>
-          ) : (
+          </div>
+        ) : (
+          <div className="mt-6 grid items-start gap-8 lg:grid-cols-2 lg:gap-10">
+            <div>
+              {service.status === "coming_soon" ? (
+                <p className="mb-3 inline-flex rounded-md bg-sand px-2 py-1 text-xs font-semibold text-evergreen">
+                  {service.statusNote}
+                </p>
+              ) : null}
+              <h1 className="font-display text-4xl text-evergreen-deep sm:text-5xl">{service.name}</h1>
+              <p className="mt-5 text-lg leading-relaxed text-muted">{service.description}</p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                {service.slug === "pet-waste-pickup" ? (
+                  <ButtonLink href={siteConfig.petWasteBookHref}>Book now</ButtonLink>
+                ) : isQuoteFormPublic() ? (
+                  <ButtonLink href={siteConfig.quoteHref}>{siteConfig.estimateCta}</ButtonLink>
+                ) : (
+                  <ButtonLink href={siteConfig.contactHref}>{siteConfig.contactCta}</ButtonLink>
+                )}
+                <ButtonLink href={siteConfig.phoneHref} variant="secondary">
+                  Call {siteConfig.phoneDisplay}
+                </ButtonLink>
+              </div>
+            </div>
             <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
               <Image
                 src={service.image}
                 alt={service.imageAlt}
                 fill
-                className="object-cover"
+                className="object-cover object-center"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 priority
               />
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </Section>
 
       <Section className="bg-surface">
