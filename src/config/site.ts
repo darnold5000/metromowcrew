@@ -41,6 +41,9 @@ export const siteConfig = {
   quoteHref: "/request-quote",
   contactCta: "Contact Us",
   contactHref: "/contact",
+  petWasteHref: "/pet-waste-cleanup",
+  /** Homepage / service “Book now” for pet waste — scrolls to Jobber forms */
+  petWasteBookHref: "/pet-waste-cleanup#pet-waste-request-forms",
   description:
     "Your go-to for landscaping and lawn care in Indianapolis, Avon, Plainfield, and nearby areas — mowing, aeration, mulching, yard clean-up, fall leaves, residential snow, and pet waste pick-up.",
   siteUrl: resolveSiteUrl(),

@@ -4,6 +4,10 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { siteConfig } from "@/config/site";
 import { getHomeFeaturedServices } from "@/data/services";
 
+function bookHref(serviceSlug: string): string {
+  return serviceSlug === "pet-waste-pickup" ? siteConfig.petWasteBookHref : siteConfig.contactHref;
+}
+
 export function HomeServiceRow() {
   const services = getHomeFeaturedServices();
 
@@ -34,7 +38,7 @@ export function HomeServiceRow() {
                   {service.name}
                 </p>
               </Link>
-              <ButtonLink href={siteConfig.contactHref} variant="secondary" className="mt-2 px-3 py-1.5 text-xs">
+              <ButtonLink href={bookHref(service.slug)} variant="secondary" className="mt-2 px-3 py-1.5 text-xs">
                 Book now
               </ButtonLink>
             </li>

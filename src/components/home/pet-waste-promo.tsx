@@ -13,7 +13,7 @@ export function PetWastePromo() {
         <div className="min-w-0">
           <SectionHeading title="Pet Waste Cleanup" />
           <PetWastePlanCards />
-          <ButtonLink href={siteConfig.contactHref} className="mt-4 px-4 py-2 text-sm">
+          <ButtonLink href={siteConfig.petWasteBookHref} className="mt-4 px-4 py-2 text-sm">
             Book now
           </ButtonLink>
         </div>
