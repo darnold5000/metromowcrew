@@ -12,6 +12,12 @@ export const METRO_MOW_PET_WASTE_3X_JOBBER = {
     "https://clienthub.getjobber.com/client_hubs/f0b6e001-bee5-4e4f-94d4-f523d28d5166/public/work_request/embedded_work_request_form?form_id=5447691",
 } as const;
 
+export const METRO_MOW_WEEKLY_MOWING_JOBBER = {
+  clientHubId: "f0b6e001-bee5-4e4f-94d4-f523d28d5166-5447812",
+  formUrl:
+    "https://clienthub.getjobber.com/client_hubs/f0b6e001-bee5-4e4f-94d4-f523d28d5166/public/work_request/embedded_work_request_form?form_id=5447812",
+} as const;
+
 export const METRO_MOW_PET_WASTE_2X_JOBBER = {
   clientHubId: "f0b6e001-bee5-4e4f-94d4-f523d28d5166-5447637",
   formUrl:

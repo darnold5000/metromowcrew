@@ -24,6 +24,7 @@ The quote page shows the instant quote widget unless `YARDQUOTE_WIDGET_ENABLED=f
 |------|-----|-------------|
 | `/request-quote` | Lawn work quotes | YardQuote widget and/or Jobber iframe (env) |
 | `/pet-waste-cleanup` | Pet waste (2× and 3× weekly) | Two Jobber embeds: `5447637` (2×), `5447691` (3×) in `src/config/jobber-pet-waste.ts` |
+| `/services/lawn-mowing` | Weekly mowing | Jobber embed `5447812` (`METRO_MOW_WEEKLY_MOWING_JOBBER`) |
 | `/contact` | Questions / talk with the owner | Custom contact form by default; Jobber embed when `NEXT_PUBLIC_JOBBER_WORK_REQUEST_EMBED_PUBLIC=true` |
 
 Set `NEXT_PUBLIC_JOBBER_WORK_REQUEST_EMBED_PUBLIC=true` in Vercel to show inline Jobber forms on `/contact` and `/pet-waste-cleanup` again (`METRO_MOW_*` in `src/config/jobber-pet-waste.ts`).

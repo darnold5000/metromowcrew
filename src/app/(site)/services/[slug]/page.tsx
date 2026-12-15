@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JobberWorkRequestEmbed } from "@/components/forms/jobber-work-request-embed";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Section, SectionHeading } from "@/components/ui/section";
+import { METRO_MOW_WEEKLY_MOWING_JOBBER } from "@/config/jobber-pet-waste";
 import { getServiceBySlug, services } from "@/data/services";
 import { createPageMetadata } from "@/lib/metadata";
 import { isQuoteFormPublic } from "@/config/jobber";
@@ -79,6 +81,8 @@ export default async function ServiceDetailPage({ params }: Props) {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               {service.slug === "pet-waste-pickup" ? (
                 <ButtonLink href={siteConfig.petWasteBookHref}>Book now</ButtonLink>
+              ) : service.slug === "lawn-mowing" ? (
+                <ButtonLink href={siteConfig.weeklyMowingBookHref}>Book now</ButtonLink>
               ) : isQuoteFormPublic() ? (
                 <ButtonLink href={siteConfig.quoteHref}>{siteConfig.estimateCta}</ButtonLink>
               ) : (
@@ -101,6 +105,22 @@ export default async function ServiceDetailPage({ params }: Props) {
           </div>
         </div>
       </Section>
+
+      {service.slug === "lawn-mowing" ? (
+        <Section id="weekly-mowing-request" className="scroll-mt-24 bg-sand/40">
+          <h2 className="font-display text-2xl text-evergreen-deep sm:text-3xl">Weekly mowing</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+            Send a request for weekly mowing. Submitting does not confirm service or charge a card. We’ll follow up to
+            confirm your schedule.
+          </p>
+          <div className="mt-6 max-w-xl rounded-2xl border border-border bg-white p-5 shadow-sm sm:p-6">
+            <JobberWorkRequestEmbed
+              clientHubId={METRO_MOW_WEEKLY_MOWING_JOBBER.clientHubId}
+              formUrl={METRO_MOW_WEEKLY_MOWING_JOBBER.formUrl}
+            />
+          </div>
+        </Section>
+      ) : null}
 
       <Section className="bg-surface">
         <SectionHeading title="What’s included" />
@@ -181,21 +201,25 @@ export default async function ServiceDetailPage({ params }: Props) {
             Interested in {service.name}?
           </h2>
           <p className="mt-3 text-sand/85">
-            {isQuoteFormPublic()
-              ? `${siteConfig.estimateCta} and we’ll follow up about next steps.`
-              : `${siteConfig.contactCta} and we’ll follow up about next steps.`}
+            {service.slug === "lawn-mowing" || service.slug === "pet-waste-pickup"
+              ? "Book now and we’ll follow up about next steps."
+              : isQuoteFormPublic()
+                ? `${siteConfig.estimateCta} and we’ll follow up about next steps.`
+                : `${siteConfig.contactCta} and we’ll follow up about next steps.`}
           </p>
           <ButtonLink
             href={
               service.slug === "pet-waste-pickup"
                 ? siteConfig.petWasteBookHref
-                : isQuoteFormPublic()
-                  ? siteConfig.quoteHref
-                  : siteConfig.contactHref
+                : service.slug === "lawn-mowing"
+                  ? siteConfig.weeklyMowingBookHref
+                  : isQuoteFormPublic()
+                    ? siteConfig.quoteHref
+                    : siteConfig.contactHref
             }
             className="mt-6"
           >
-            {service.slug === "pet-waste-pickup"
+            {service.slug === "pet-waste-pickup" || service.slug === "lawn-mowing"
               ? "Book now"
               : isQuoteFormPublic()
                 ? siteConfig.estimateCta

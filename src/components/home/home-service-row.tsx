@@ -5,7 +5,9 @@ import { siteConfig } from "@/config/site";
 import { getHomeFeaturedServices } from "@/data/services";
 
 function bookHref(serviceSlug: string): string {
-  return serviceSlug === "pet-waste-pickup" ? siteConfig.petWasteBookHref : siteConfig.contactHref;
+  if (serviceSlug === "pet-waste-pickup") return siteConfig.petWasteBookHref;
+  if (serviceSlug === "lawn-mowing") return siteConfig.weeklyMowingBookHref;
+  return siteConfig.contactHref;
 }
 
 export function HomeServiceRow() {

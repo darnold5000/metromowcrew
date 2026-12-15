@@ -2,8 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { PetWasteJobberForms } from "@/components/pet-waste/pet-waste-jobber-forms";
-import { PetWastePlanCards } from "@/components/pet-waste/pet-waste-plan-cards";
-import { ButtonLink } from "@/components/ui/button-link";
 import { Section } from "@/components/ui/section";
 import { imageAssets } from "@/config/assets";
 import { siteConfig } from "@/config/site";
@@ -19,59 +17,42 @@ export const metadata = createPageMetadata({
 });
 
 export default function PetWasteCleanupPage() {
-  const showPetWasteJobberForms = true;
-
   return (
-    <Section className="bg-sand/40 py-8 pt-12 sm:py-10 sm:pt-14">
-      <div className="grid items-start gap-6 lg:grid-cols-2 lg:gap-8">
+    <Section className="bg-sand/40 pt-12 pb-16 sm:pt-16 sm:pb-20">
+      <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
         <div className="min-w-0">
           <p className="text-sm font-semibold uppercase tracking-wide text-leaf">Pet waste cleanup</p>
-          <h1 className="mt-1 font-display text-3xl text-evergreen-deep sm:text-4xl">Pet Waste Cleanup</h1>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">
-            Keep your yard clean with scheduled pet waste pick-up from {siteConfig.name}. Pick a visit plan and{" "}
-            {showPetWasteJobberForms ? "submit the form for your plan" : "contact us to get started"}.
+          <h1 className="mt-2 font-display text-4xl text-evergreen-deep sm:text-5xl">Pet Waste Cleanup</h1>
+          <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted">
+            Scheduled yard pick-up from {siteConfig.name}. Choose a plan below and send a request. We’ll follow up to
+            confirm your schedule.
           </p>
-          <PetWastePlanCards linkToForms={showPetWasteJobberForms} />
+          <p className="mt-5 text-sm text-muted">
+            Prefer to talk first?{" "}
+            <Link href={siteConfig.phoneHref} className="font-semibold text-evergreen hover:underline">
+              Call {siteConfig.phoneDisplay}
+            </Link>
+          </p>
         </div>
+        <div className="relative aspect-[16/10] overflow-hidden rounded-2xl shadow-md ring-1 ring-border">
+          <Image
+            src={imageAssets.projects.petWastePickup}
+            alt="Pet waste pick-up on a residential lawn"
+            fill
+            className="object-cover"
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            priority
+          />
+        </div>
+      </div>
 
-        <div className="flex min-w-0 flex-col gap-4">
-          <div className="relative aspect-[16/10] max-h-44 w-full overflow-hidden rounded-xl sm:max-h-52">
-            <Image
-              src={imageAssets.projects.petWastePickup}
-              alt="Pet waste pick-up on a residential lawn"
-              fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              priority
-            />
-          </div>
-
-          <div id={FORM_SECTION_ID} className="scroll-mt-20">
-            <h2 className="font-display text-2xl text-evergreen-deep sm:text-3xl">Request pet waste service</h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
-              {showPetWasteJobberForms
-                ? "Each plan has its own Jobber request form. Submitting does not automatically confirm service, set up recurring visits, or charge a card. Metro Mow Crew will follow up about your estimate and schedule."
-                : "Use our contact form to request pet waste service. We’ll follow up about your plan and schedule."}
-            </p>
-            {showPetWasteJobberForms ? (
-              <PetWasteJobberForms />
-            ) : (
-              <ButtonLink href={siteConfig.contactHref} className="mt-4">
-                {siteConfig.contactCta}
-              </ButtonLink>
-            )}
-            <p className="mt-3 text-xs text-muted sm:text-sm">
-              Prefer to talk first?{" "}
-              <Link href={siteConfig.phoneHref} className="font-semibold text-evergreen hover:underline">
-                Call {siteConfig.phoneDisplay}
-              </Link>{" "}
-              or{" "}
-              <Link href={siteConfig.contactHref} className="font-semibold text-evergreen hover:underline">
-                Contact Us
-              </Link>
-              .
-            </p>
-          </div>
+      <div id={FORM_SECTION_ID} className="mt-14 scroll-mt-24">
+        <h2 className="font-display text-2xl text-evergreen-deep sm:text-3xl">Choose a plan</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+          Each plan uses its own request form. Submitting does not confirm service or charge a card.
+        </p>
+        <div className="mt-6">
+          <PetWasteJobberForms />
         </div>
       </div>
     </Section>
