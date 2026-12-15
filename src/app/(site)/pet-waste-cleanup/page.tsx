@@ -1,16 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { JobberWorkRequestEmbed } from "@/components/forms/jobber-work-request-embed";
+import { PetWasteJobberForms } from "@/components/pet-waste/pet-waste-jobber-forms";
 import { PetWastePlanCards } from "@/components/pet-waste/pet-waste-plan-cards";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Section } from "@/components/ui/section";
-import { isJobberWorkRequestEmbedPublic } from "@/config/jobber";
 import { imageAssets } from "@/config/assets";
 import { siteConfig } from "@/config/site";
 import { createPageMetadata } from "@/lib/metadata";
 
-const FORM_SECTION_ID = "pet-waste-request-form";
+const FORM_SECTION_ID = "pet-waste-request-forms";
 
 export const metadata = createPageMetadata({
   title: "Pet Waste Cleanup",
@@ -20,7 +19,7 @@ export const metadata = createPageMetadata({
 });
 
 export default function PetWasteCleanupPage() {
-  const jobberEmbed = isJobberWorkRequestEmbedPublic();
+  const showPetWasteJobberForms = true;
 
   return (
     <Section className="bg-sand/40 py-8 pt-12 sm:py-10 sm:pt-14">
@@ -30,9 +29,9 @@ export default function PetWasteCleanupPage() {
           <h1 className="mt-1 font-display text-3xl text-evergreen-deep sm:text-4xl">Pet Waste Cleanup</h1>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">
             Keep your yard clean with scheduled pet waste pick-up from {siteConfig.name}. Pick a visit plan and{" "}
-            {jobberEmbed ? "submit the form" : "contact us to get started"}.
+            {showPetWasteJobberForms ? "submit the form for your plan" : "contact us to get started"}.
           </p>
-          <PetWastePlanCards />
+          <PetWastePlanCards linkToForms={showPetWasteJobberForms} />
         </div>
 
         <div className="flex min-w-0 flex-col gap-4">
@@ -50,14 +49,12 @@ export default function PetWasteCleanupPage() {
           <div id={FORM_SECTION_ID} className="scroll-mt-20">
             <h2 className="font-display text-2xl text-evergreen-deep sm:text-3xl">Request pet waste service</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              {jobberEmbed
-                ? "This Jobber form sends a work request to Metro Mow Crew. Submitting does not automatically confirm service, set up recurring visits, or charge a card. The company will follow up about your estimate and schedule."
+              {showPetWasteJobberForms
+                ? "Each plan has its own Jobber request form. Submitting does not automatically confirm service, set up recurring visits, or charge a card. Metro Mow Crew will follow up about your estimate and schedule."
                 : "Use our contact form to request pet waste service. We’ll follow up about your plan and schedule."}
             </p>
-            {jobberEmbed ? (
-              <div className="mt-4 min-w-0 rounded-2xl border border-border bg-white p-3 shadow-sm sm:p-4">
-                <JobberWorkRequestEmbed />
-              </div>
+            {showPetWasteJobberForms ? (
+              <PetWasteJobberForms />
             ) : (
               <ButtonLink href={siteConfig.contactHref} className="mt-4">
                 {siteConfig.contactCta}

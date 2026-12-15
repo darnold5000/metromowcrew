@@ -26,15 +26,20 @@ function ensureStylesheet() {
 
 function mountJobberSnippet(clientHubId: string, formUrl: string) {
   ensureStylesheet();
-  document
-    .querySelectorAll(`script[src="${JOBBER_WORK_REQUEST_EMBED_SCRIPT}"]`)
-    .forEach((node) => node.remove());
+
+  const selector = `script[src="${JOBBER_WORK_REQUEST_EMBED_SCRIPT}"][data-jobber-clienthub-id="${clientHubId}"]`;
+  const existing = document.querySelector(selector);
+  if (existing) {
+    existing.setAttribute("form_url", formUrl);
+    return;
+  }
 
   const script = document.createElement("script");
   script.src = JOBBER_WORK_REQUEST_EMBED_SCRIPT;
   script.defer = true;
   script.setAttribute("clienthub_id", clientHubId);
   script.setAttribute("form_url", formUrl);
+  script.setAttribute("data-jobber-clienthub-id", clientHubId);
   document.body.appendChild(script);
 }
 
