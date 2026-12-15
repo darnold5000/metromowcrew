@@ -5,12 +5,12 @@ import { petWastePlans } from "@/config/jobber-pet-waste";
 
 export function PetWasteJobberForms() {
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-2">
+    <div className="grid items-stretch gap-6 lg:grid-cols-2">
       {petWastePlans.map((plan) => (
         <section
           key={plan.formSectionId}
           id={plan.formSectionId}
-          className="scroll-mt-24 min-w-0 rounded-2xl border border-border bg-white p-5 shadow-sm sm:p-6"
+          className="flex h-full scroll-mt-24 min-w-0 flex-col rounded-2xl border border-border bg-white p-5 shadow-sm sm:p-6"
         >
           <div className="flex items-end justify-between gap-4 border-b border-border pb-4">
             <div>
@@ -19,7 +19,7 @@ export function PetWasteJobberForms() {
             </div>
             <p className="font-display text-3xl text-brand-gold">{plan.price}</p>
           </div>
-          <div className="mt-4">
+          <div className="mt-4 flex-1">
             <JobberWorkRequestEmbed clientHubId={plan.jobber.clientHubId} formUrl={plan.jobber.formUrl} />
           </div>
         </section>
