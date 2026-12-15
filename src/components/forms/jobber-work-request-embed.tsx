@@ -35,7 +35,7 @@ function installJobberResizeRouter() {
   window.addEventListener(
     "message",
     (event) => {
-      const frames = document.querySelectorAll("iframe.jobber-work-request");
+      const frames = document.querySelectorAll<HTMLIFrameElement>("iframe.jobber-work-request");
       let frame: HTMLIFrameElement | null = null;
       for (const node of frames) {
         if (node.contentWindow === event.source) {
