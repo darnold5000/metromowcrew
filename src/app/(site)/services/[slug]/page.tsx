@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { JobberWorkRequestEmbed } from "@/components/forms/jobber-work-request-embed";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Section, SectionHeading } from "@/components/ui/section";
+import { imageAssets } from "@/config/assets";
 import { METRO_MOW_WEEKLY_MOWING_JOBBER } from "@/config/jobber-pet-waste";
 import { getServiceBySlug, services } from "@/data/services";
 import { createPageMetadata } from "@/lib/metadata";
@@ -66,8 +67,8 @@ export default async function ServiceDetailPage({ params }: Props) {
           <span className="text-evergreen">{service.name}</span>
         </p>
         {service.slug === "lawn-mowing" ? (
-          <div className="mt-6 grid items-center gap-8 lg:grid-cols-2 lg:gap-x-10 lg:gap-y-6">
-            <div className="order-1">
+          <div className="mt-6 grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
+            <div>
               <h1 className="font-display text-4xl text-evergreen-deep sm:text-5xl">{service.name}</h1>
               <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted">{service.description}</p>
               <p className="mt-4 text-sm text-muted">
@@ -76,31 +77,31 @@ export default async function ServiceDetailPage({ params }: Props) {
                   Call {siteConfig.phoneDisplay}
                 </Link>
               </p>
+              <div
+                id="weekly-mowing-request"
+                className="mt-6 scroll-mt-24 rounded-2xl border border-border bg-white p-5 shadow-sm sm:p-6"
+              >
+                <h2 className="font-display text-2xl text-evergreen-deep">Weekly mowing</h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  Send a request for weekly mowing. Submitting does not confirm service or charge a card.
+                </p>
+                <div className="mt-4">
+                  <JobberWorkRequestEmbed
+                    clientHubId={METRO_MOW_WEEKLY_MOWING_JOBBER.clientHubId}
+                    formUrl={METRO_MOW_WEEKLY_MOWING_JOBBER.formUrl}
+                  />
+                </div>
+              </div>
             </div>
-            <div className="relative order-3 mx-auto aspect-[4/3] w-full max-w-lg overflow-hidden rounded-2xl shadow-md ring-1 ring-border lg:order-2">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2rem] shadow-lg ring-2 ring-evergreen-deep/10 lg:sticky lg:top-24">
               <Image
-                src={service.image}
-                alt={service.imageAlt}
+                src={imageAssets.whyChoose}
+                alt="Professional stand-on mower ready for lawn care service"
                 fill
                 className="object-cover object-center"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 priority
               />
-            </div>
-            <div
-              id="weekly-mowing-request"
-              className="order-2 scroll-mt-24 rounded-2xl border border-border bg-white p-5 shadow-sm sm:p-6 lg:order-3"
-            >
-              <h2 className="font-display text-2xl text-evergreen-deep">Weekly mowing</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                Send a request for weekly mowing. Submitting does not confirm service or charge a card.
-              </p>
-              <div className="mt-4">
-                <JobberWorkRequestEmbed
-                  clientHubId={METRO_MOW_WEEKLY_MOWING_JOBBER.clientHubId}
-                  formUrl={METRO_MOW_WEEKLY_MOWING_JOBBER.formUrl}
-                />
-              </div>
             </div>
           </div>
         ) : (
@@ -154,33 +155,35 @@ export default async function ServiceDetailPage({ params }: Props) {
         </div>
       </Section>
 
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-2">
-          <div>
-            <SectionHeading title="Benefits" />
-            <ul className="mt-6 space-y-3">
-              {service.benefits.map((benefit) => (
-                <li key={benefit} className="text-muted">
-                  • {benefit}
-                </li>
-              ))}
-            </ul>
+      {service.slug === "lawn-mowing" ? null : (
+        <Section>
+          <div className="grid gap-12 lg:grid-cols-2">
+            <div>
+              <SectionHeading title="Benefits" />
+              <ul className="mt-6 space-y-3">
+                {service.benefits.map((benefit) => (
+                  <li key={benefit} className="text-muted">
+                    • {benefit}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <SectionHeading title="Our process" />
+              <ol className="mt-6 space-y-4">
+                {service.process.map((step, i) => (
+                  <li key={step} className="flex gap-3">
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-leaf-soft text-sm font-semibold text-evergreen">
+                      {i + 1}
+                    </span>
+                    <span className="text-muted">{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
-          <div>
-            <SectionHeading title="Our process" />
-            <ol className="mt-6 space-y-4">
-              {service.process.map((step, i) => (
-                <li key={step} className="flex gap-3">
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-leaf-soft text-sm font-semibold text-evergreen">
-                    {i + 1}
-                  </span>
-                  <span className="text-muted">{step}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </Section>
+        </Section>
+      )}
 
       <Section className="bg-leaf-soft">
         <SectionHeading
